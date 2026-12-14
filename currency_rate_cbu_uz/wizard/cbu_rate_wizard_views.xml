@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="cbu_rate_wizard_view_form" model="ir.ui.view">
+        <field name="name">cbu.rate.wizard.form</field>
+        <field name="model">cbu.rate.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Load Central Bank Exchange Rates">
+                <p class="text-muted">
+                    Rates are fetched from cbu.uz for the selected date and saved for all active currencies.
+                </p>
+                <group>
+                    <field name="date"/>
+                    <field name="company_ids" widget="many2many_tags" groups="base.group_multi_company"/>
+                </group>
+                <footer>
+                    <button name="action_update" string="Load Rates" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_cbu_rate_wizard" model="ir.actions.act_window">
+        <field name="name">Central Bank Exchange Rates</field>
+        <field name="res_model">cbu.rate.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>
