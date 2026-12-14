@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_currency_form_cbu" model="ir.ui.view">
+        <field name="name">res.currency.form.cbu</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form/sheet" position="before">
+                <header>
+                    <button name="%(action_cbu_rate_wizard)d" type="action"
+                            string="Load CBU Rates" class="btn-primary"
+                            groups="base.group_system"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_currency_tree_cbu" model="ir.ui.view">
+        <field name="name">res.currency.tree.cbu</field>
+        <field name="model">res.currency</field>
+        <field name="inherit_id" ref="base.view_currency_tree"/>
+        <field name="arch" type="xml">
+            <field name="inverse_rate" position="after">
+                <field name="cbu_rate_uzs" optional="show"/>
+            </field>
+        </field>
+    </record>
+
+    <menuitem id="menu_cbu_root" name="Exchange Rates (CBU)"
+              parent="base.menu_administration" sequence="90" groups="base.group_system"/>
+    <menuitem id="menu_cbu_currencies" name="Currencies" parent="menu_cbu_root"
+              action="base.action_currency_form" sequence="10"/>
+    <menuitem id="menu_cbu_wizard" name="Load Rates" parent="menu_cbu_root"
+              action="action_cbu_rate_wizard" sequence="20"/>
+</odoo>
