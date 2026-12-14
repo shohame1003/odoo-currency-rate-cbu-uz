@@ -12,9 +12,9 @@ rates as the accountant's official books.
 - **Daily automatic update:** a scheduled action fetches the rates once a day
   for every active currency in every company.
 - **Manual load:** an administrator can load rates at any time from
-  *Settings → Valyuta kurslari (CBU) → Kurslarni yuklash* or from the button on
+  *Settings → Exchange Rates (CBU) → Load Rates* or from the button on
   a currency form.
-- **Rate in so'm at a glance:** the currency list gets a "CBU kursi (UZS)"
+- **Rate in so'm at a glance:** the currency list gets a "CBU Rate (UZS)"
   column that shows how many so'm one unit of each currency is worth.
 - **Any company currency:** works whether the company currency is UZS, USD or
   anything else CBU publishes. Odoo stores rates relative to the company
@@ -32,10 +32,10 @@ rates as the accountant's official books.
 1. Copy the `currency_rate_cbu_uz` folder into your Odoo 17 addons path.
 2. Make sure the `requests` Python package is available (it ships with Odoo).
 3. Update the apps list and install
-   **"O'zbekiston Markaziy banki valyuta kurslari (CBU)"**.
+   **"Uzbekistan Central Bank Exchange Rates (CBU)"**.
 4. Activate the currencies you use (USD, EUR, RUB and so on).
 
-The interface labels are in Uzbek, for accountants in Uzbekistan.
+The interface labels are in English, and Odoo translations can be added for Uzbek or Russian.
 
 ## Tests
 
